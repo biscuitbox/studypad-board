@@ -146,7 +146,7 @@
   <figure class="shot"><img src="shots/zip_extract.png" alt="압축 파일을 마우스 오른쪽으로 눌러 모두 압축 풀기, 폴더 안의 StudyPad.ino" loading="lazy">
     <figcaption>윈도우에서 확장자(.ino)가 안 보이면 탐색기 <b>보기 → 표시 → 파일 확장명</b>을 켜요. 청록색 아이콘이 아두이노 스케치예요.</figcaption></figure>
   <figure class="shot"><img src="shots/ide_open.png" alt="StudyPad 스케치가 여러 탭으로 열린 아두이노 IDE" loading="lazy">
-    <figcaption>위쪽에 <code>StudyPad.ino</code>, <code>app_calc.cpp</code> 같은 탭이 여러 개 보이면 성공이에요. 탭은 모두 21개예요.</figcaption></figure>
+    <figcaption>위쪽에 <code>StudyPad.ino</code>, <code>app_calc.cpp</code> 같은 탭이 여러 개 보이면 성공이에요. 탭은 모두 23개예요.</figcaption></figure>
   <div class="warn">
     <p><b>세 가지를 꼭 지켜요</b></p>
     <ul>
@@ -222,6 +222,21 @@
     <p style="margin-top:8px">IDE를 껐다 켜도 이 설정은 기억돼요. 다른 보드 예제를 올린 적이 있다면 다시 확인해요.</p>
   </div>
 
+  <div class="note" id="es3c28p">
+    <p><b>🅱️ ES3C28P 보드(ESP32-S3, 교탁 도우미 보드)로 만들 때</b></p>
+    <p>같은 StudyPad 코드가 그대로 돌아가요. <b>도구 → 보드</b>만 다르게 고르면 코드가 알아서 그 보드에 맞춰져요. (코드는 고치지 않아요.)</p>
+    <div class="tbl"><table style="margin:8px 0 0">
+      <tbody>
+        <tr><th>보드</th><td><b>ESP32S3 Dev Module</b></td></tr>
+        <tr><th>Partition Scheme</th><td><b>Huge APP (3MB No OTA/1MB SPIFFS)</b> — 교탁 도우미 때 고른 <i>Custom</i>이 남아 있으면 꼭 바꿔요</td></tr>
+        <tr><th>USB CDC On Boot</th><td>Enabled (시리얼 모니터를 볼 때 필요해요)</td></tr>
+        <tr><th>Flash Size · PSRAM</th><td>교탁 도우미 설정(16MB · OPI PSRAM) 그대로 둬도, 처음 값으로 둬도 돼요</td></tr>
+        <tr><th>포트</th><td>내 보드의 COM 번호</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:8px">달라지는 점: 터치가 정전식이라 <b>터치 보정이 없어요</b>(설정의 '터치 점검'으로 확인). 소리는 보드의 오디오 칩으로, LED는 뒷면 LED 하나로 나와요. 절전에서는 화면을 누르면 깨어나요.</p>
+  </div>
+
   <!-- 10 -->
   <h2 id="s10"><span class="no">10</span>✓ 확인(컴파일) 해 보기<label class="done"><input type="checkbox" data-step="s10"> 다 했어요</label></h2>
   <p>바로 업로드해도 되지만, 처음에는 <b>확인</b>을 먼저 눌러 코드가 잘 바뀌는지 봐요.</p>
@@ -279,6 +294,10 @@
     <figure class="shot" style="margin:6px 0 12px"><img src="shots/ide_error.png" alt="Sketch too big 오류" loading="lazy"></figure>
     <dl><dt>까닭</dt><dd>Partition Scheme을 바꾸지 않았어요.</dd>
     <dt>해결</dt><dd><b>도구 → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)</b>를 고르고 다시 확인해요. → <a href="#s9-part">9-②</a></dd></dl></div>
+
+  <div class="faq"><h3>partitions.csv: No such file or directory <em>컴파일 · ES3C28P</em></h3>
+    <dl><dt>까닭</dt><dd>ES3C28P(교탁 도우미 보드)로 올릴 때, 교탁 도우미에서 고른 Partition Scheme <b>Custom</b>이 그대로 남아 있어요.</dd>
+    <dt>해결</dt><dd><b>도구 → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)</b>로 바꿔요. → <a href="#es3c28p">ES3C28P로 만들 때</a></dd></dl></div>
 
   <div class="faq"><h3>LovyanGFX.hpp: No such file or directory <em>컴파일</em></h3>
     <dl><dt>까닭</dt><dd>LovyanGFX 라이브러리가 설치되지 않았어요.</dd>

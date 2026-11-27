@@ -1,6 +1,7 @@
 # 스터디패드 만들기
 
 2.8인치 ESP32 터치 보드(E32R28T)로 지뢰찾기·영어 단어·상식 퀴즈·날씨 탁상시계가 들어간 공부 단말기를 만드는 메이커 동아리 자료입니다.
+같은 코드가 교탁 도우미 보드 **ES3C28P**(ESP32-S3)에서도 돌아갑니다 — 도구 → 보드에서 `ESP32S3 Dev Module`, Partition Scheme `Huge APP`.
 
 - 사이트: https://biscuitbox.github.io/studypad-board/
 - 보드 코드: [downloads/StudyPad.zip](downloads/StudyPad.zip)
@@ -23,5 +24,6 @@
 | **3.3.13** | 1.3.0 | ✅ 컴파일 성공 (2.52MB / 3MB, Huge APP) |
 | 4.0.0 | 1.3.0 | ❌ `Panel_CVBS.inl: dac_ll_... was not declared` |
 | 4.0.0 | develop 브랜치 (11/25) | ✅ — LovyanGFX 새 버전이 나오면 4.0.0도 가능 |
+| **3.3.13** · ESP32S3 Dev Module (ES3C28P) | 1.3.0 | ✅ 컴파일 성공 (2.53MB / 3MB, Huge APP) |
 
 날씨·미세먼지: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) · 위치: [beaconDB](https://beacondb.net/), [ip-api.com](https://ip-api.com/)
