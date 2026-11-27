@@ -21,7 +21,7 @@
   <p class="lead">홈 화면에서 앱을 톡 누르면 열리고, 어느 앱에서든 <b>왼쪽 위 ◀</b>를 누르면 홈으로 돌아와요. 홈 화면은 두 쪽이에요. 위쪽 <b>1/2 ▶</b>를 누르거나 옆으로 밀면 다음 쪽이 나와요.</p>
   <div class="jump">
     <a href="#touch">터치 요령</a><a href="#mine">💣 지뢰찾기</a><a href="#words">🔤 영어 단어</a><a href="#quiz">❓ 상식 퀴즈</a><a href="#paint">🎨 그림판·메모</a>
-    <a href="#timer">⏱️ 타이머</a><a href="#calc">🧮 계산기</a><a href="#random">🎲 주사위·뽑기</a><a href="#settings">⚙️ 설정</a><a href="#react">⚡ 반응 속도</a><a href="#power">🔋 절전·배터리</a>
+    <a href="#timer">⏱️ 타이머</a><a href="#calc">🧮 계산기</a><a href="#random">🎲 주사위·뽑기</a><a href="#settings">⚙️ 설정</a><a href="#clock">🕰️ 탁상시계</a><a href="#wifi">📶 와이파이·날씨</a><a href="#react">⚡ 반응 속도</a><a href="#power">🔋 절전·배터리</a>
   </div>
 
   <h2 id="touch">터치 요령</h2>
@@ -133,11 +133,53 @@
         <li><b>색 반전</b>: 색이 필름처럼 반대로 보일 때 켜요.</li>
         <li><b>화면 뒤집기</b>: 보드를 거꾸로 세워 쓸 때 켜요. 터치도 같이 뒤집혀요.</li>
         <li><b>자동 절전</b>: 끄기 / 1분 / 3분 / 5분 / 10분</li>
+        <li><b>와이파이·날씨</b>: 와이파이를 넣고 날씨 위치를 골라요. 버튼 색 — 파랑 = 아직 없음, 초록 = 연결됨, 빨강 = 확인 필요. → <a href="#wifi">자세히</a></li>
         <li><b>터치 보정</b>: 누른 곳과 다른 곳이 눌릴 때</li>
         <li><b>기록 지우기</b>: 점수, 오답 노트, 단어 진도를 모두 지워요. 그림과 메모는 남아요. 보드를 다른 친구에게 넘겨줄 때 써요.</li>
         <li>맨 아래에 배터리 전압이 보여요.</li>
       </ul></div>
   </div>
+
+  <div class="app" id="clock">
+    <div class="pics"><img src="shots/board_clock.png" alt="탁상시계와 날씨·미세먼지" loading="lazy"><img src="shots/board_clock_dark.png" alt="탁상시계 어두운 모양" loading="lazy"></div>
+    <div><h3>🕰️ 탁상시계 (홈 2쪽)</h3><p class="one">아날로그 시계 아래에 날씨·기온·습도·미세먼지·초미세먼지가 나와요.</p>
+      <ul>
+        <li>와이파이를 넣어 두면 켤 때와 <b>30분마다</b> 인터넷으로 시간을 맞추고 날씨를 받아요. 받은 뒤에는 와이파이를 바로 꺼서 배터리를 아껴요.</li>
+        <li>위쪽 = 날짜 · 날씨 위치. 작은 점 색은 <b>초록</b> 최근에 받음 · <b>노랑</b> 받는 중 · <b>회색</b> 인터넷 끊김.</li>
+        <li>미세먼지 등급은 환경부 기준(좋음 · 보통 · 나쁨 · 매우나쁨)이에요. 모델로 계산한 값이라 에어코리아 측정소와 조금 다를 수 있어요.</li>
+        <li>인터넷이 끊겨도 <b>시계는 계속 가요</b>. 날씨는 마지막 값이 남고, 3시간이 지나면 흐리게, 12시간이 지나면 숨겨요.</li>
+        <li>화면을 <b>톡</b> 하면 메뉴: <b>시간 맞추기</b> · <b>와이파이·날씨</b> · <b>모양</b>(밝게/어둡게) · <b>초침</b>(켬/끔)</li>
+        <li>이 화면에서는 <b>자동 절전하지 않아요</b>. 오래 켜 둘 때는 충전선을 꽂아 두세요.</li>
+      </ul></div>
+  </div>
+
+  <div class="app" id="clock-flow" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+    <figure class="shot board" style="margin:0"><img src="shots/board_clock_menu.png" alt="시계 메뉴" loading="lazy"><figcaption>톡 하면 메뉴</figcaption></figure>
+    <figure class="shot board" style="margin:0"><img src="shots/board_clock_set.png" alt="시간 맞추기" loading="lazy"><figcaption>시간 맞추기 — − + 를 꾹 누르면 빨리 바뀌어요</figcaption></figure>
+    <figure class="shot board" style="margin:0"><img src="shots/board_clock_check.png" alt="시간 확인 필요" loading="lazy"><figcaption>꺼졌다 켜지면 "시간 확인 필요"</figcaption></figure>
+  </div>
+  <div class="note"><p><b>이 보드에는 시계 칩(배터리 달린 시계)이 없어요.</b> 그래서 30분마다 시간을 보드에 적어 두었다가, 전원이 꺼졌다 켜지면 그 시간부터 다시 가고 위에 <b>"시간 확인 필요"</b>가 떠요. 와이파이가 있으면 몇 초 뒤 저절로 맞춰지고, 없으면 화면을 눌러 직접 맞춰요. 와이파이 없이 처음 켜면 시간을 모르니까 먼저 <b>시간 맞추기</b>를 해요.</p></div>
+
+  <div class="app" id="wifi">
+    <div class="pics"><img src="shots/board_wifi.png" alt="와이파이·날씨 설정" loading="lazy"><img src="shots/board_wifi_scan.png" alt="주변 와이파이 고르기" loading="lazy"></div>
+    <div><h3>📶 와이파이·날씨 설정</h3><p class="one"><b>설정 → 와이파이·날씨</b> 또는 탁상시계 메뉴에서 열어요.</p>
+      <ul>
+        <li><b>+ 주변 와이파이 찾아서 추가</b> → 목록에서 이름을 톡 → 화면 키보드로 비밀번호 → <b>확인</b>. 저장하자마자 연결해 봐요.</li>
+        <li>와이파이는 <b>3개까지</b> 기억해요(학교 · 집 · 휴대폰 핫스팟). 주변에 있는 것 중 신호가 센 것에 붙어요.</li>
+        <li>목록에 없는 <b>숨긴 와이파이</b>는 <b>직접 입력</b>으로 이름부터 써요. 자물쇠 그림이 없는 와이파이는 비밀번호 없이 바로 저장돼요.</li>
+        <li><b>지우기</b>는 실수하지 않게 두 번 눌러야 지워져요("정말?").</li>
+        <li><b>날씨 위치</b>: <b>자동</b>은 주변 와이파이(안 되면 인터넷 주소)로 지금 있는 곳을 찾아요. 정확하지 않으면 <b>바꾸기</b>에서 도시 17곳 중 하나를 골라요.</li>
+        <li>와이파이 이름과 비밀번호는 <b>보드 안에만</b> 저장돼요. 설정의 '기록 지우기'를 눌러도 지워지지 않아요.</li>
+      </ul></div>
+  </div>
+
+  <div class="app" id="wifi-flow" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+    <figure class="shot board" style="margin:0"><img src="shots/board_wifi_empty.png" alt="처음 와이파이 화면" loading="lazy"><figcaption>1. 처음엔 비어 있어요</figcaption></figure>
+    <figure class="shot board" style="margin:0"><img src="shots/board_wifi_scan.png" alt="와이파이 고르기" loading="lazy"><figcaption>2. 내 와이파이 이름을 톡</figcaption></figure>
+    <figure class="shot board" style="margin:0"><img src="shots/board_wifi_key.png" alt="비밀번호 키보드" loading="lazy"><figcaption>3. 비밀번호 → 확인 (대문자 키로 바꾸기)</figcaption></figure>
+    <figure class="shot board" style="margin:0"><img src="shots/board_wifi_loc.png" alt="날씨 위치 고르기" loading="lazy"><figcaption>4. 날씨 위치 (자동 또는 도시)</figcaption></figure>
+  </div>
+  <div class="warn"><p><b>안 되는 와이파이</b></p><p>보드는 <b>2.4GHz</b> 와이파이만 보여요(5GHz 전용은 목록에 안 나와요). 연결할 때 <b>로그인 화면이 뜨는 와이파이</b>(학교 손님망, 카페 와이파이 등)와 <b>아이디를 넣는 와이파이</b>(학교 업무망)는 쓸 수 없어요. 그럴 땐 선생님 휴대폰 핫스팟으로 시험해 보세요. 아이폰은 <b>'호환성 최대화'</b>를 켜야 2.4GHz로 보여요.</p></div>
 
   <div class="app" id="react">
     <div class="pics"><img src="shots/board_react.png" alt="반응 속도" loading="lazy"></div>
@@ -155,13 +197,14 @@
     <li>화면이나 <b>BOOT 버튼</b>을 누르면 하던 화면 그대로 깨어나요. 깨우려고 누른 건 버튼으로 치지 않아요.</li>
     <li>배터리가 거의 없으면 기록을 저장하고 <b>빨간 LED</b>가 깜빡여요. 설정 화면에 '충전 필요!'가 떠요.</li>
     <li>더 낮아지면 "배터리가 부족해요" 화면을 띄우고 스스로 꺼져요. 충전한 뒤 <b>BOOT 버튼</b>을 누르면 다시 켜져요.</li>
+    <li><b>탁상시계 화면</b>에서는 자동 절전하지 않아요. 와이파이로 시간·날씨를 받는 몇 초 동안도 절전하지 않아요.</li>
     <li>오래 쓰지 않을 때는 배터리 커넥터를 빼 두면 배터리가 오래가요.</li>
   </ul>
 </main>
 
 <footer>
   메이커 동아리 · 스터디패드 만들기 · 앱 사용법<br>
-  <span class="url">화면 그림은 실제 스터디패드 코드로 그린 것이에요.</span>
+  <span class="url">화면 그림은 실제 스터디패드 코드로 그린 것이에요. 날씨·미세먼지: Open-Meteo (CC BY 4.0) · 위치: beaconDB, ip-api.com</span>
 </footer>
 </body>
 </html>

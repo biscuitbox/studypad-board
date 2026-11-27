@@ -104,13 +104,17 @@
   <ol class="do">
     <li>왼쪽 세로줄에서 <b>두 번째 아이콘</b>(보드 모양)을 눌러 <b>보드매니저</b>를 열어요. (단축키 <span class="key">Ctrl</span> + <span class="key">Shift</span> + <span class="key">B</span>)</li>
     <li>검색 칸에 <code>esp32</code>를 입력해요.</li>
-    <li>목록에서 <b>esp32 by Espressif Systems</b>를 찾아 <span class="ui">설치</span>를 눌러요. 위에 있는 <b>Arduino ESP32 Boards</b>가 아니에요!</li>
+    <li>목록에서 <b>esp32 by Espressif Systems</b>를 찾아요. 위에 있는 <b>Arduino ESP32 Boards</b>가 아니에요!</li>
+    <li><b>버전 칸(▾)을 눌러 <code>3.3.13</code>을 고른 뒤</b> <span class="ui">설치</span>를 눌러요. 맨 위에 보이는 <b>4.0.0은 고르지 마세요.</b></li>
   </ol>
+  <div class="warn"><p><b>왜 4.0.0 이 아니라 3.3.13 인가요?</b></p>
+    <p>2026년 11월 19일에 나온 esp32 <b>4.0.0</b>은 아직 화면 라이브러리(LovyanGFX 1.3.0)와 맞지 않아서, 우리 보드(ESP32)로 확인을 누르면 <code>dac_ll_... was not declared</code> 오류가 나요. <b>3.3.13</b>은 스터디패드 코드로 끝까지 컴파일해 봤어요. LovyanGFX가 새 버전으로 고쳐지면 이 사이트에서 알려 줄게요.</p>
+    <p>이미 4.0.0을 설치했다면: 같은 자리에서 버전 칸을 <b>3.3.13</b>으로 바꾸고 <span class="ui">설치</span>를 누르면 바뀌어요. (제거하지 않아도 돼요.)</p></div>
   <figure class="shot"><img src="shots/ide_boards.png" alt="보드매니저에서 esp32 검색 후 esp32 by Espressif Systems 설치" loading="lazy">
-    <figcaption>③을 누르면 아래 출력 창에 내려받는 과정이 보여요. 인터넷 속도에 따라 <b>5~15분</b> 걸려요. 그동안 다음 단계 설명을 읽어 두세요.</figcaption></figure>
+    <figcaption>③ 버전을 <b>3.3.13</b>으로 고르고 ④를 누르면 아래 출력 창에 내려받는 과정이 보여요. 인터넷 속도에 따라 <b>5~15분</b> 걸려요. 그동안 다음 단계 설명을 읽어 두세요.</figcaption></figure>
   <div class="duo">
     <figure class="shot"><img src="shots/ide_boards_done.png" alt="esp32 설치됨 표시" loading="lazy">
-      <figcaption>이름 아래에 <b>"3.x.x 설치됨"</b>이 보이고 버튼이 <b>제거</b>로 바뀌면 끝이에요. 숫자는 달라도 돼요.</figcaption></figure>
+      <figcaption>이름 아래에 <b>"3.3.13 설치됨"</b>이 보이고 버튼이 <b>제거</b>로 바뀌면 끝이에요. IDE가 <b>"업데이트할 수 있어요"</b> 알림을 띄워도 지금은 누르지 마세요.</figcaption></figure>
     <div class="warn" style="margin:0">
       <p><b>esp32가 목록에 안 보이면</b></p>
       <p><span class="ui">파일</span> → <span class="ui">기본 설정</span>을 열고, <b>추가 보드 관리자 URL</b> 칸에 아래 주소를 붙여 넣은 뒤 확인을 눌러요. 그다음 다시 검색해요.</p>
@@ -142,7 +146,7 @@
   <figure class="shot"><img src="shots/zip_extract.png" alt="압축 파일을 마우스 오른쪽으로 눌러 모두 압축 풀기, 폴더 안의 StudyPad.ino" loading="lazy">
     <figcaption>윈도우에서 확장자(.ino)가 안 보이면 탐색기 <b>보기 → 표시 → 파일 확장명</b>을 켜요. 청록색 아이콘이 아두이노 스케치예요.</figcaption></figure>
   <figure class="shot"><img src="shots/ide_open.png" alt="StudyPad 스케치가 여러 탭으로 열린 아두이노 IDE" loading="lazy">
-    <figcaption>위쪽에 <code>StudyPad.ino</code>, <code>app_calc.cpp</code> 같은 탭이 여러 개 보이면 성공이에요. 탭은 모두 18개예요.</figcaption></figure>
+    <figcaption>위쪽에 <code>StudyPad.ino</code>, <code>app_calc.cpp</code> 같은 탭이 여러 개 보이면 성공이에요. 탭은 모두 21개예요.</figcaption></figure>
   <div class="warn">
     <p><b>세 가지를 꼭 지켜요</b></p>
     <ul>
@@ -284,6 +288,10 @@
     <dl><dt>까닭</dt><dd>새 코드를 예전 폴더 위에 덮어써서 지워진 옛날 파일(app_science.cpp 등)이 남아 있어요. 아두이노는 폴더 안의 .cpp를 전부 컴파일해요.</dd>
     <dt>해결</dt><dd>IDE를 닫고 예전 StudyPad 폴더를 지운 뒤 새로 압축을 풀어요. 그래도 똑같으면 폴더와 .ino 이름을 <b>StudyPad2</b>처럼 둘 다 바꿔서 열어요. (IDE가 기억하던 옛날 복사본을 안 쓰게 돼요.)</dd></dl></div>
 
+  <div class="faq"><h3>'dac_ll_digi_enable_dma' was not declared / Panel_CVBS.inl 오류 <em>컴파일</em></h3>
+    <dl><dt>까닭</dt><dd>보드 매니저에서 esp32 <b>4.0.0</b>이 설치됐어요. 지금 LovyanGFX 1.3.0은 4.0.0과 맞지 않아요.</dd>
+    <dt>해결</dt><dd>보드 매니저에서 esp32의 버전 칸을 <b>3.3.13</b>으로 바꾸고 <span class="ui">설치</span>를 눌러요. 끝나면 다시 확인해요. → <a href="#s5">5단계</a></dd></dl></div>
+
   <div class="faq"><h3>ESP_EXT1_WAKEUP_ANY_LOW was not declared / 이상한 낱말이 잔뜩 <em>컴파일</em></h3>
     <dl><dt>까닭</dt><dd>보드를 잘못 골랐을 가능성이 커요. (예: ESP32S3 Dev Module)</dd>
     <dt>해결</dt><dd><b>도구 → 보드 → esp32 → ESP32 Dev Module</b>로 다시 골라요. → <a href="#s9-board">9-①</a></dd></dl></div>
@@ -315,6 +323,10 @@
 
   <div class="faq"><h3>화면이 꺼졌어요 <em>절전</em></h3>
     <dl><dt>해결</dt><dd>고장이 아니라 <b>자동 절전</b>이에요. 화면을 누르거나 BOOT 버튼을 누르면 하던 화면 그대로 깨어나요. 시간은 <b>설정 → 자동 절전</b>에서 바꿔요.</dd></dl></div>
+
+  <div class="faq"><h3>와이파이가 연결 안 돼요 / 날씨가 안 나와요 <em>와이파이</em></h3>
+    <dl><dt>까닭</dt><dd>보드는 <b>2.4GHz</b> 와이파이만 돼요. 접속할 때 로그인 화면이 뜨는 와이파이(학교 손님망 등)나 아이디를 넣는 와이파이도 안 돼요.</dd>
+    <dt>해결</dt><dd>① 비밀번호를 대문자·소문자까지 다시 확인 ② 휴대폰 <b>핫스팟</b>(2.4GHz 또는 '호환성 최대화' 켜기)으로 시험 ③ <b>설정 → 와이파이·날씨 → 지금 연결해 보기</b>. 인터넷이 안 돼도 시계는 계속 가요. → <a href="apps.html#wifi">와이파이 설정</a></dd></dl></div>
 
   <div class="faq"><h3>"배터리가 부족해요" 화면이 나오고 꺼졌어요 <em>배터리</em></h3>
     <dl><dt>해결</dt><dd>기록은 저장되어 있어요. USB 케이블로 충전한 뒤 <b>BOOT 버튼</b>을 누르면 다시 켜져요.</dd></dl></div>
