@@ -21,7 +21,7 @@
   <p class="lead">홈 화면에서 앱을 톡 누르면 열리고, 어느 앱에서든 <b>왼쪽 위 ◀</b>를 누르면 홈으로 돌아와요. 홈 화면은 두 쪽이에요. 위쪽 <b>1/2 ▶</b>를 누르거나 옆으로 밀면 다음 쪽이 나와요.</p>
   <div class="jump">
     <a href="#touch">터치 요령</a><a href="#mine">💣 지뢰찾기</a><a href="#words">🔤 영어 단어</a><a href="#quiz">❓ 상식 퀴즈</a><a href="#paint">🎨 그림판·메모</a>
-    <a href="#timer">⏱️ 타이머</a><a href="#calc">🧮 계산기</a><a href="#random">🎲 주사위·뽑기</a><a href="#settings">⚙️ 설정</a><a href="#clock">🕰️ 탁상시계</a><a href="#wifi">📶 와이파이·날씨</a><a href="#react">⚡ 반응 속도</a><a href="#power">🔋 절전·배터리</a>
+    <a href="#timer">⏱️ 타이머</a><a href="#calc">🧮 계산기</a><a href="#random">🎲 주사위·뽑기</a><a href="#settings">⚙️ 설정</a><a href="#clock">🕰️ 탁상시계</a><a href="#wifi">📶 와이파이·날씨</a><a href="#help">🔳 도움말</a><a href="#react">⚡ 반응 속도</a><a href="#power">🔋 절전·배터리</a>
   </div>
 
   <h2 id="touch">터치 요령</h2>
@@ -186,6 +186,16 @@
     <figure class="shot board" style="margin:0"><img src="shots/board_wifi_loc.png" alt="날씨 위치 고르기" loading="lazy"><figcaption>4. 날씨 위치 (자동 또는 도시)</figcaption></figure>
   </div>
   <div class="warn"><p><b>안 되는 와이파이</b></p><p>보드는 <b>2.4GHz</b> 와이파이만 보여요(5GHz 전용은 목록에 안 나와요). 연결할 때 <b>로그인 화면이 뜨는 와이파이</b>(학교 손님망, 카페 와이파이 등)와 <b>아이디를 넣는 와이파이</b>(학교 업무망)는 쓸 수 없어요. 그럴 땐 선생님 휴대폰 핫스팟으로 시험해 보세요. 아이폰은 <b>'호환성 최대화'</b>를 켜야 2.4GHz로 보여요.</p></div>
+
+  <div class="app" id="help">
+    <div class="pics"><img src="shots/board_help.png" alt="도움말 QR 코드" loading="lazy"></div>
+    <div><h3>🔳 도움말 (홈 2쪽)</h3><p class="one">이 앱 사용법 페이지로 가는 QR 코드가 나와요.</p>
+      <ul>
+        <li>휴대폰 카메라로 화면의 QR 코드를 찍으면 이 페이지가 열려요. 쓰다가 모르는 게 생기면 여기로!</li>
+        <li>QR 코드가 잘 안 찍히면 화면 밝기를 올리고, 휴대폰을 20~30cm 떨어뜨려 찍어 보세요.</li>
+        <li>코드 고쳐 보기: <code>app_help.cpp</code>의 <code>HELP_SITE</code> · <code>HELP_PATH</code>를 바꾸면 다른 주소의 QR 코드가 돼요.</li>
+      </ul></div>
+  </div>
 
   <div class="app" id="react">
     <div class="pics"><img src="shots/board_react.png" alt="반응 속도" loading="lazy"></div>
